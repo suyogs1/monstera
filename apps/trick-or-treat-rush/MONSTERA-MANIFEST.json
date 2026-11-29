@@ -4,133 +4,133 @@
       "kind": "template",
       "mode": "644",
       "path": ".kiro/steering/monstera-generated.md",
-      "sha256": "8f676276e4f8e74657ce0414fbb22198fd2a2968a2a9808d63d1ed8e702887af",
+      "sha256": "e39d5a23a9d40efe6edb23f98ee5489dacada615937b3015d9fd9554a43484dd",
       "source": "templates/kiro-guidance.md.tmpl"
     },
     {
       "kind": "template",
       "mode": "644",
       "path": "android/app/build.gradle.kts",
-      "sha256": "6c374ace643934318edde337fade63bc71c9f8b08f9dafabab4a6bbafe36e237",
+      "sha256": "fe8cfb19381e632e4e7498adceadeba6647b3b10699f3226c153f280a8cf1727",
       "source": "templates/android/app/build.gradle.kts.tmpl"
     },
     {
       "kind": "template",
       "mode": "644",
       "path": "android/app/src/extensionDefaults/kotlin/monstera/extensions/MonsteraExtensions.kt",
-      "sha256": "95fcb382419c6e1aef37dc9a3222fa0bd39dd75611b5201510f0fd25ceb393ef",
+      "sha256": "b8b498dcb3e32735680ca1b8fefa9fc4a745bb7d1642d79f90627cbc662a5a2c",
       "source": "templates/android/extensions/MonsteraExtensions.kt.tmpl"
     },
     {
       "kind": "template",
       "mode": "644",
       "path": "android/app/src/main/AndroidManifest.xml",
-      "sha256": "7c77ce420708ac289f8812e1d86ce9d08e7676db47c0a5859d177e8a04b62803",
+      "sha256": "df8c3e10216b51e36bd2a804aef0daf5f04ee08ff49de606485a103f7a22ba5a",
       "source": "templates/android/app/src/main/AndroidManifest.xml.tmpl"
     },
     {
       "kind": "asset",
       "mode": "644",
       "path": "android/app/src/main/assets/monstera-atlas.png",
-      "sha256": "1753dd4cbbb78a5fcfbc37c92d021435ae9857691522cc1bbb57ec38dbf93d10",
+      "sha256": "bab1bdcb28279396d0bfe9a79b3de2ab95cd9b28faf08e6aeb85742b96246dd7",
       "source": "spec:game.atlas"
     },
     {
       "kind": "spec",
       "mode": "644",
       "path": "android/app/src/main/assets/monstera.spec.json",
-      "sha256": "75f62a987a9726a79c236e5e7f1004cc3b57b7801f077a23ccc2f8eaf8499eac",
+      "sha256": "145eccfb5a18356f6635ca681122883a79915db6791016838a5b4f947d6e4ebd",
       "source": "spec"
     },
     {
       "kind": "template",
       "mode": "644",
       "path": "android/app/src/main/kotlin/app/monstera/trickortreatrush/GameScreen.kt",
-      "sha256": "eb09d078424b04c72c5a946fa9d9f0caaf0420599dd648f1538bbfe8d0c1bc55",
+      "sha256": "4b89801030412b03e7d069e379e816fb9e3a7b79fb68615b6e64f4735535e7fc",
       "source": "templates/android/app/src/main/kotlin/GameScreen.kt.tmpl"
     },
     {
       "kind": "template",
       "mode": "644",
       "path": "android/app/src/main/kotlin/app/monstera/trickortreatrush/MainActivity.kt",
-      "sha256": "d7ced0b62e8a30d29c0fef14c737c01940410211db1772ec2c1159d34b6bf942",
+      "sha256": "66cea7b9187d4097e345e6c5976c262fd8c66b8ce88fe8ad14ef8439076049d1",
       "source": "templates/android/app/src/main/kotlin/MainActivity.kt.tmpl"
     },
     {
       "kind": "model",
       "mode": "644",
       "path": "android/app/src/main/kotlin/app/monstera/trickortreatrush/generated/GeneratedSpec.kt",
-      "sha256": "a8b65e5b932ff6689cbdf3c76170a2b02f183d6fed06a859b058262cad01f002",
+      "sha256": "494c3b85e3e0d32d6709a806e9d2dd1dc7d337af0f0c10e74d1ffacbdc181d9d",
       "source": "schema:conformance.schema.json,game.schema.json,monstera.spec.schema.json,project.schema.json,scenario.schema.json;spec"
     },
     {
       "kind": "model",
       "mode": "644",
       "path": "android/app/src/main/kotlin/app/monstera/trickortreatrush/generated/MonsteraSpec.kt",
-      "sha256": "eca50e826507fefd7242587c8ec6e4f0d54bda125889f1366b54bb93ce102fd4",
+      "sha256": "3edd839eaba38e336a1f0b43289f13bf89d3b54a3981bde18770dd14b0e6613b",
       "source": "schema:conformance.schema.json,game.schema.json,monstera.spec.schema.json,project.schema.json,scenario.schema.json"
     },
     {
       "kind": "template",
       "mode": "644",
       "path": "android/app/src/main/kotlin/app/monstera/trickortreatrush/presentation/Presentation.kt",
-      "sha256": "0e37fd0d25e88a0a94fe61f9c0d0d7a2ecc57b6b221b98220dae14daf8889053",
+      "sha256": "40704d0bf415ddd2f15ba42d0016e782b23c8ac7b355b5a3d9f0a7c99b63c727",
       "source": "templates/android/presentation/Presentation.kt.tmpl"
     },
     {
       "kind": "template",
       "mode": "644",
       "path": "android/app/src/main/kotlin/app/monstera/trickortreatrush/runtime/Fixed.kt",
-      "sha256": "33b8e748e06f65ef2eba66958eae94a3c3b63c2e9971c18e2fbc41102f02d795",
+      "sha256": "b10b76de5d0de9b3084b9dcf5e35c75ad6201888530af32cfd83b0e7e25a5298",
       "source": "templates/android/runtime/Fixed.kt.tmpl"
     },
     {
       "kind": "template",
       "mode": "644",
       "path": "android/app/src/main/kotlin/app/monstera/trickortreatrush/runtime/GameLoop.kt",
-      "sha256": "13aeb8a1312b63a692ef2e23c658f84bacdbee686016dd786e283b8928df347a",
+      "sha256": "944264766cb634668e5a6fbd2b6d54f4416c47096e4a6bad3515f0e5529c0242",
       "source": "templates/android/runtime/GameLoop.kt.tmpl"
     },
     {
       "kind": "model",
       "mode": "644",
       "path": "android/app/src/main/kotlin/app/monstera/trickortreatrush/runtime/GeneratedRuntimeConfig.kt",
-      "sha256": "c96e0ad88af093adcaaa4bf68d482ae5ae094bf188e70e360cb3fe6839ca5a44",
+      "sha256": "392f77ec44bb63cdb2d3ab6f7d62e6aac5af43603280c4622eec01ac7b201cab",
       "source": "spec"
     },
     {
       "kind": "template",
       "mode": "644",
       "path": "android/app/src/main/kotlin/app/monstera/trickortreatrush/runtime/Prng.kt",
-      "sha256": "fee668fe3e4efe7a758e406ac3f1298c6984cbff0373b4c0b4b475bca48a5332",
+      "sha256": "1c16d3b3a07ddc3e21ae160ab6a3bf23574a23409ca2d8fe9cb394d3ee4489ce",
       "source": "templates/android/runtime/Prng.kt.tmpl"
     },
     {
       "kind": "template",
       "mode": "644",
       "path": "android/app/src/main/kotlin/app/monstera/trickortreatrush/runtime/Replay.kt",
-      "sha256": "bd7e5e892bc50ce7856161c9bb545137e2c5e9827f7d6b546f647f236a9c1891",
+      "sha256": "eac56e6f900867dc525df3b7d0d46037c2f9859f56c15dd6d7ef2084d5fdcf88",
       "source": "templates/android/runtime/Replay.kt.tmpl"
     },
     {
       "kind": "template",
       "mode": "644",
       "path": "android/app/src/main/kotlin/app/monstera/trickortreatrush/runtime/Simulation.kt",
-      "sha256": "de7e145613402d7b68033f9e3ca27d655e740acd4b1539c539ad8944d2ede51c",
+      "sha256": "71a1a4e396562b84d48b0a047fd511ecca579846f91ffda299095783b274a5e0",
       "source": "templates/android/runtime/Simulation.kt.tmpl"
     },
     {
       "kind": "template",
       "mode": "644",
       "path": "android/app/src/test/kotlin/app/monstera/trickortreatrush/presentation/PresentationTest.kt",
-      "sha256": "c5773c351f0d35fea886ee2374588bd0c3c643d440346cf4e6b07be23d828384",
+      "sha256": "8c64da6a656be0af86cf3ba060daef4c56316fefd393c667dcd71693ea574f27",
       "source": "templates/android/presentation/PresentationTest.kt.tmpl"
     },
     {
       "kind": "template",
       "mode": "644",
       "path": "android/app/src/test/kotlin/app/monstera/trickortreatrush/runtime/ConformanceTest.kt",
-      "sha256": "6172ae3585ee6e7c17082edf93fadb7a4706c4035c73d77a2ddc838b09e4ceae",
+      "sha256": "1cbb2dd790454568119ab0dee41525c1f8ecb7d7ec4ab330d501ed7c60b2f2cb",
       "source": "templates/android/runtime/ConformanceTest.kt.tmpl"
     },
     {
@@ -144,14 +144,14 @@
       "kind": "template",
       "mode": "644",
       "path": "android/build.gradle.kts",
-      "sha256": "e86d9ca302a5399a7476dac0f916c9ee5251c7a22315596fc0bef9932742e21c",
+      "sha256": "58eb1d6fe4e316cbba84ef38ef4f72c7fed758a2e9e5c648d83d222028fb3aa1",
       "source": "templates/android/build.gradle.kts.tmpl"
     },
     {
       "kind": "template",
       "mode": "644",
       "path": "android/gradle.properties",
-      "sha256": "c289113e67fce6763ed423f40c92ea5e84c40aef22abb18c4af507c4437704ca",
+      "sha256": "52a37268c4fed9a9f9cdd26d12cd098a7135c03ff999790c934bee352b369716",
       "source": "templates/android/gradle.properties.tmpl"
     },
     {
@@ -186,112 +186,112 @@
       "kind": "template",
       "mode": "644",
       "path": "android/settings.gradle.kts",
-      "sha256": "29032ea774403c51f78d0337b2c6e77d55f796c20836ed4fe0b1d7324717a537",
+      "sha256": "9fc6dd00f8a7ea732e14801279e8752fcf29f84bbc832e24ec1422742b678e68",
       "source": "templates/android/settings.gradle.kts.tmpl"
     },
     {
       "kind": "template",
       "mode": "644",
       "path": "ios/ExtensionDefaults/Package.swift",
-      "sha256": "de16f2a136de0c08c74ef171cb519e77a0549324637cfa068a349695216843ea",
+      "sha256": "e2f13b1db8222cf84e695412f861e3e39bb43fc736077a2c974c066c8792531e",
       "source": "templates/ios/ExtensionDefaults/Package.swift.tmpl"
     },
     {
       "kind": "template",
       "mode": "644",
       "path": "ios/ExtensionDefaults/Sources/MonsteraExtensions/MonsteraExtensions.swift",
-      "sha256": "fcc08ce6822052f6b25f336753f4d59351b163105cf6031c8c1bbfc371c89e26",
+      "sha256": "21d01408a30f3139b379d980d3dd4f32a63d06e9c0d5e5e4571ba3cb9b212ca4",
       "source": "templates/ios/ExtensionDefaults/MonsteraExtensions.swift.tmpl"
     },
     {
       "kind": "template",
       "mode": "644",
       "path": "ios/Info.plist",
-      "sha256": "53adaf87df85892dbb38ac15ee90b20d339cabcd5ed34ab56a54e0a90897853e",
+      "sha256": "0ea056ea457920d658a630d77dce6e9adae4cc303b8b2087fc473c10286eea71",
       "source": "templates/ios/Info.plist.tmpl"
     },
     {
       "kind": "template",
       "mode": "644",
       "path": "ios/Package.swift",
-      "sha256": "89d32221a548175fb041be411b3ed9d6ea5cfd1c4cdd2f1c28a0bcc98caf6c38",
+      "sha256": "0d8e89ea0e82d2d69576c685e652604257711a8f41b5cb8407a46b139cdf79b4",
       "source": "templates/ios/Package.swift.tmpl"
     },
     {
       "kind": "template",
       "mode": "644",
       "path": "ios/Presentation/Package.swift",
-      "sha256": "6468844c7c2f2b95dee4959aefd7665a38d322be0cd083290081d8b3d37d8328",
+      "sha256": "817893452306caae0123e8b41b3a51961bf3d5e39fa4918ed68be3638dbc20b5",
       "source": "templates/ios/Presentation/Package.swift.tmpl"
     },
     {
       "kind": "template",
       "mode": "644",
       "path": "ios/Presentation/Sources/MonsteraPresentation/Presentation.swift",
-      "sha256": "110b6d84652623d4b66389c6f202f7b1d34843d1ed9207212c6e619dbe59e683",
+      "sha256": "7b8a19b03e3fc59943217cf0a873ff4a193214b9c0eb3eb43c6ce80c7e932794",
       "source": "templates/ios/Presentation/Presentation.swift.tmpl"
     },
     {
       "kind": "template",
       "mode": "644",
       "path": "ios/Presentation/Tests/MonsteraPresentationTests/PresentationTests.swift",
-      "sha256": "6271569b137434f009bf42ad7842054ac714d9cd7478f4215dfe0c3d623ae513",
+      "sha256": "3e90cf490dd175fdce02680dc16ad2afce0dedc740190b0043f2fa214c9d03bc",
       "source": "templates/ios/Presentation/PresentationTests.swift.tmpl"
     },
     {
       "kind": "template",
       "mode": "644",
       "path": "ios/Runtime/Package.swift",
-      "sha256": "1c4886ab88d1160d0f13f533907519dcfc9b4f07699fabd3eaacf0e7db67ac78",
+      "sha256": "b66aa9abd33b6c2185293117ce76f63b68473a5cfe5d77fe3d932f6fb42e25ee",
       "source": "templates/ios/Runtime/Package.swift.tmpl"
     },
     {
       "kind": "template",
       "mode": "644",
       "path": "ios/Runtime/Sources/MonsteraRuntime/Fixed.swift",
-      "sha256": "87b0d6f49a1bd698e04c275fa0e732d77ebadd805105ccf806be35b9b9171995",
+      "sha256": "a864baa60143b7372d25d0e18c7307d5b212262027058aa172465c17382919ee",
       "source": "templates/ios/Runtime/Fixed.swift.tmpl"
     },
     {
       "kind": "template",
       "mode": "644",
       "path": "ios/Runtime/Sources/MonsteraRuntime/GameLoop.swift",
-      "sha256": "7d3cac2fe72f71819a01afcc4e1ecea6dd41f15ecddb1f919ce56d65470629e5",
+      "sha256": "f26a3c9f9e859b5a06457574b88079d7d78e02071e35ef906626b6421e26237c",
       "source": "templates/ios/Runtime/GameLoop.swift.tmpl"
     },
     {
       "kind": "model",
       "mode": "644",
       "path": "ios/Runtime/Sources/MonsteraRuntime/GeneratedRuntimeConfig.swift",
-      "sha256": "d103cccdc0328dccff41fac99955eac53e3b433768b1d7891655a67b1d45a5d4",
+      "sha256": "cf2cd385884963696ae466e381734a045f2ee8c35d426bc290e847c833ea01f4",
       "source": "spec"
     },
     {
       "kind": "template",
       "mode": "644",
       "path": "ios/Runtime/Sources/MonsteraRuntime/Prng.swift",
-      "sha256": "efc3485147ba464a17f3adf4f788cbef958b0bb537a7e7a3567d762ce849e370",
+      "sha256": "d0382558085e5e0d1757ee91d69bad2eb3f495bbb8424e12d6339702bd98c405",
       "source": "templates/ios/Runtime/Prng.swift.tmpl"
     },
     {
       "kind": "template",
       "mode": "644",
       "path": "ios/Runtime/Sources/MonsteraRuntime/Replay.swift",
-      "sha256": "9f9fe27382352cdb090f252d40ad1292005e24b3210878f2b10460b97967e0fc",
+      "sha256": "f5d392d70fabf5248794e22c58a45733a7735b4a61d4dbae48ddad63fc1d6ea6",
       "source": "templates/ios/Runtime/Replay.swift.tmpl"
     },
     {
       "kind": "template",
       "mode": "644",
       "path": "ios/Runtime/Sources/MonsteraRuntime/Simulation.swift",
-      "sha256": "9ba8cb2df31002e77a158367900712fd6483eee1373f67b46951de373b275f83",
+      "sha256": "d661bc778f34425572a8bba8776a9f37d03fdbf42b2e14f33b31cbd5c93e7b12",
       "source": "templates/ios/Runtime/Simulation.swift.tmpl"
     },
     {
       "kind": "template",
       "mode": "644",
       "path": "ios/Runtime/Tests/MonsteraRuntimeTests/ConformanceTests.swift",
-      "sha256": "80c0930c758de7a89117b747e70304ea1f998932ea1c18694b74891897dfc9ab",
+      "sha256": "f9834919303786d8b23730d6d1f6b1d11d570500b3a429390ae277efdc2763e0",
       "source": "templates/ios/Runtime/ConformanceTests.swift.tmpl"
     },
     {
@@ -305,63 +305,63 @@
       "kind": "template",
       "mode": "644",
       "path": "ios/Sources/TrickOrTreatRush/ContentView.swift",
-      "sha256": "9646bbc55ec7f9d90088945d845b2304656eb3796da32aab773ae88515c5ff8c",
+      "sha256": "80bc0cf781920da0617db4e6a4a79f147af11c74480a68731d4d2964bd73f1b2",
       "source": "templates/ios/Sources/ContentView.swift.tmpl"
     },
     {
       "kind": "template",
       "mode": "644",
       "path": "ios/Sources/TrickOrTreatRush/GameScene.swift",
-      "sha256": "04d1c6d15e76b140323ca9c8f5fe3de1e5e7cfacfd8c7ac059b09c97fd1229e3",
+      "sha256": "5eb373096076cc5d8934257e292bf33b846fb97a6c056207b25d05f284ab5d95",
       "source": "templates/ios/Sources/GameScene.swift.tmpl"
     },
     {
       "kind": "model",
       "mode": "644",
       "path": "ios/Sources/TrickOrTreatRush/Generated/GeneratedSpec.swift",
-      "sha256": "8f53eb4a2fc08b084efb801e2a65e96ea6f9a979fd0bf086a60bec0429b5b3db",
+      "sha256": "c7ca843d34e41440c35d528740d37a5c6ca112e3f4f1f8759a269a8b2b65569b",
       "source": "schema:conformance.schema.json,game.schema.json,monstera.spec.schema.json,project.schema.json,scenario.schema.json;spec"
     },
     {
       "kind": "model",
       "mode": "644",
       "path": "ios/Sources/TrickOrTreatRush/Generated/MonsteraSpec.swift",
-      "sha256": "dffe13f5bbe28ae45b529df6d078746dc482927eb5271ef5275647266bbbe053",
+      "sha256": "4a6851d5bc9f8b953acf173e5de0be4907bb1350f1071b568b860f104dbf661e",
       "source": "schema:conformance.schema.json,game.schema.json,monstera.spec.schema.json,project.schema.json,scenario.schema.json"
     },
     {
       "kind": "asset",
       "mode": "644",
       "path": "ios/Sources/TrickOrTreatRush/Resources/monstera-atlas.png",
-      "sha256": "1753dd4cbbb78a5fcfbc37c92d021435ae9857691522cc1bbb57ec38dbf93d10",
+      "sha256": "bab1bdcb28279396d0bfe9a79b3de2ab95cd9b28faf08e6aeb85742b96246dd7",
       "source": "spec:game.atlas"
     },
     {
       "kind": "spec",
       "mode": "644",
       "path": "ios/Sources/TrickOrTreatRush/Resources/monstera.spec.json",
-      "sha256": "75f62a987a9726a79c236e5e7f1004cc3b57b7801f077a23ccc2f8eaf8499eac",
+      "sha256": "145eccfb5a18356f6635ca681122883a79915db6791016838a5b4f947d6e4ebd",
       "source": "spec"
     },
     {
       "kind": "template",
       "mode": "644",
       "path": "ios/Sources/TrickOrTreatRush/SpecIntegrity.swift",
-      "sha256": "43714a8e88484b72bee0f12b70924170b7b2cf17fc8071956bb39c68ddd58bf4",
+      "sha256": "de6e0a8a7fefcdc4cab030becb2d4d0fbc22841f9637c5510a9197745c2f3b12",
       "source": "templates/ios/Sources/SpecIntegrity.swift.tmpl"
     },
     {
       "kind": "template",
       "mode": "644",
       "path": "ios/Sources/TrickOrTreatRush/TrickOrTreatRushApp.swift",
-      "sha256": "e6a6f438e148b41d25e7c2596d59258f8aea62737da168b01f294a7af4621774",
+      "sha256": "263737b2c2f37d47c22990a143e7102f3aab572c193f7d213a975b177380ee30",
       "source": "templates/ios/Sources/App.swift.tmpl"
     },
     {
       "kind": "template",
       "mode": "644",
       "path": "ios/xtool.yml",
-      "sha256": "b9f2d0b5568ebfb920d94fcd1d52b7d4dc4892b1c6052155d5b974564f34b11f",
+      "sha256": "0055152f4c60f41dbc88e038ed7420dd0029ea622eec7ccfb2b3cae0007eee5e",
       "source": "templates/ios/xtool.yml.tmpl"
     }
   ],
@@ -385,7 +385,7 @@
   "spec": {
     "path": "apps/trick-or-treat-rush/monstera.spec.json",
     "projectId": "trick-or-treat-rush",
-    "sha256": "75f62a987a9726a79c236e5e7f1004cc3b57b7801f077a23ccc2f8eaf8499eac"
+    "sha256": "145eccfb5a18356f6635ca681122883a79915db6791016838a5b4f947d6e4ebd"
   },
   "toolchain": {
     "android": {

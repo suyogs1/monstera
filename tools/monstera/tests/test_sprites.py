@@ -322,5 +322,71 @@ class ValidatorMutantTests(unittest.TestCase):
             self.assertEqual(mutated_validate(file, old, new)(spec), [], f"mutant '{name}' survived: the case does not isolate it")
 
 
+def load_make_atlases() -> types.ModuleType:
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("make_atlases", REPO / "assets" / "sprites" / "make_atlases.py")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+class MakeAtlasesGuardTests(unittest.TestCase):
+    """assets/sprites/make_atlases.py writes placeholder art into the official specs. Since the approved Studio artwork was
+    promoted it must refuse, writing nothing, rather than replace that artwork. Runs on copies, never on the repository."""
+
+    def setUp(self) -> None:
+        import tempfile
+        self.tool = load_make_atlases()
+        self.tmp = tempfile.TemporaryDirectory()
+        self.root = Path(self.tmp.name)
+        for game, path in GAMES.items():
+            for src, rel in ((path, f"apps/{game}/monstera.spec.json"),
+                             (REPO / "assets" / "sprites" / f"{game}-atlas.png", f"assets/sprites/{game}-atlas.png")):
+                (self.root / rel).parent.mkdir(parents=True, exist_ok=True)
+                (self.root / rel).write_bytes(src.read_bytes())
+
+    def tearDown(self) -> None:
+        self.tmp.cleanup()
+
+    def snapshot(self) -> dict[str, bytes]:
+        return {p.relative_to(self.root).as_posix(): p.read_bytes() for p in sorted(self.root.rglob("*")) if p.is_file()}
+
+    def built(self) -> dict[str, bytes]:
+        return {g: self.tool.sheet(p, f, c, r) for g, (p, f, c, r, _) in self.tool.GAMES.items()}
+
+    def placeholder(self, game: str) -> None:
+        """Put `game` back to the script's own placeholder art (spec atlas and file)."""
+        data = self.built()[game]
+        (self.root / "assets" / "sprites" / f"{game}-atlas.png").write_bytes(data)
+        spec_path = self.root / "apps" / game / "monstera.spec.json"
+        spec = load_path(spec_path)
+        spec["game"]["atlas"]["png"] = base64.b64encode(data).decode("ascii")
+        spec_path.write_bytes(self.tool.canonical_bytes(spec))
+
+    def test_the_promoted_artwork_is_refused_and_nothing_is_written(self) -> None:
+        before = self.snapshot()
+        with self.assertRaises(SystemExit) as raised:
+            self.tool.main(self.root)
+        self.assertIn("refusing to overwrite artwork", str(raised.exception))
+        self.assertIn("must be preserved", str(raised.exception))
+        self.assertEqual(self.snapshot(), before, "a refused run must not change a single byte")
+
+    def test_every_committed_target_is_reported_as_foreign_art(self) -> None:
+        self.assertEqual(len(self.tool.foreign_art(REPO, self.built())), 4, "both atlas files and both spec atlases")
+
+    def test_one_promoted_game_blocks_the_whole_run(self) -> None:
+        self.placeholder("pumpkin-blaster")
+        before = self.snapshot()
+        with self.assertRaises(SystemExit):
+            self.tool.main(self.root)
+        self.assertEqual(self.snapshot(), before)
+
+    def test_placeholder_art_can_still_be_rebuilt(self) -> None:
+        for game in GAMES:
+            self.placeholder(game)
+        self.tool.main(self.root)  # its own art is not foreign: the script still works on a placeholder checkout
+        self.assertEqual(self.tool.foreign_art(self.root, self.built()), [])
+
+
 if __name__ == "__main__":
     unittest.main()

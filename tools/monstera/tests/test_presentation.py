@@ -220,12 +220,16 @@ class PresentationCannotReachTheSimulationTests(unittest.TestCase):
         deleted_kind = {f"game.runtime.kinds[].{k}" for k in DISPLAY_ONLY_KIND}
         def in_kind(p: str) -> bool:  # a deleted kind field, or a leaf inside one (kinds[].sprite.frames)
             return p in deleted_kind or any(p.startswith(d + ".") for d in deleted_kind)
+        shipped = list(SPECS.values()) + [REPO / "spec" / "samples" / "lantern-run" / "monstera.spec.json"]
+        # Expected patterns are what a draft edit of any shipped spec can produce, not the leaves one game happens to
+        # contain: kinds[].sprite.frames may be [] (schema: no minItems), and Studio's changedPaths reports the array
+        # itself when its length changes, so that pattern is valid even in a spec where every kind has frames.
+        changeable = set().union(*(self.change_patterns(load(p)) for p in shipped))
         self.assertEqual(display - {"project.displayName"},
-                         {p for p in self.leaf_patterns(load(SPECS["pumpkin-blaster"])) if in_kind(p)
-                          or any(p.startswith(f"game.{k}.") for k in DISPLAY_ONLY_GAME)},
+                         {p for p in changeable if in_kind(p) or any(p.startswith(f"game.{k}.") for k in DISPLAY_ONLY_GAME)},
                          "the Studio display-only list must equal the display-only fields deleted by strip_unread")
         checked = 0
-        for path in list(SPECS.values()) + [REPO / "spec" / "samples" / "lantern-run" / "monstera.spec.json"]:
+        for path in shipped:
             for pattern in self.leaf_patterns(load(path)):
                 unread = pattern.startswith(("project.", "specVersion")) or in_kind(pattern) or \
                     any(pattern == d or pattern.startswith(d + ".") for d in deleted_game)
@@ -241,6 +245,16 @@ class PresentationCannotReachTheSimulationTests(unittest.TestCase):
                                  for k, v in value.items())) if value else {prefix}
         if isinstance(value, list):
             return set().union(*(PresentationCannotReachTheSimulationTests.leaf_patterns(v, prefix + "[]") for v in value)) if value else {prefix}
+        return {prefix}
+
+    @staticmethod
+    def change_patterns(value, prefix: str = "") -> set[str]:
+        """leaf_patterns plus the pattern of every array, empty or not: the paths Studio's changedPaths can report."""
+        if isinstance(value, dict):
+            return set().union(*(PresentationCannotReachTheSimulationTests.change_patterns(v, f"{prefix}.{k}" if prefix else k)
+                                 for k, v in value.items())) if value else {prefix}
+        if isinstance(value, list):
+            return {prefix}.union(*(PresentationCannotReachTheSimulationTests.change_patterns(v, prefix + "[]") for v in value))
         return {prefix}
 
     def test_the_deletion_proof_detects_a_field_the_oracle_reads(self) -> None:

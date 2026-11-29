@@ -1313,7 +1313,7 @@
   "seed": 21,
   "spec": {
     "path": "apps/trick-or-treat-rush/monstera.spec.json",
-    "sha256": "75f62a987a9726a79c236e5e7f1004cc3b57b7801f077a23ccc2f8eaf8499eac"
+    "sha256": "145eccfb5a18356f6635ca681122883a79915db6791016838a5b4f947d6e4ebd"
   },
   "ticks": 400
 }
