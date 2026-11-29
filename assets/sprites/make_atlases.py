@@ -4,6 +4,8 @@
 Run from the repository root: `python3 assets/sprites/make_atlases.py`. It writes `assets/sprites/<game>-atlas.png` and puts
 the same bytes, base64, into `game.atlas.png` of the game's spec, with the frame lists of each kind's `sprite`. The output is
 deterministic (fixed zlib level, no timestamps). Afterwards: `monstera scenarios record --all` and `monstera generate`.
+It refuses, writing nothing, while any target holds art it did not draw: the official games now ship the approved Studio
+artwork (PROVENANCE.md), so this placeholder art can no longer replace it by accident.
 Every pixel below is original work for this repository (see PROVENANCE.md); nothing is traced from third-party art.
 """
 from __future__ import annotations
@@ -273,11 +275,33 @@ def sheet(palette, frames, columns, rows) -> bytes:
     return png(w, h, pixels)
 
 
-def main() -> None:
+def foreign_art(repo: Path, built: dict[str, bytes]) -> list[str]:
+    """Targets that hold art this script did not draw: an atlas PNG file or a spec's game.atlas.png whose bytes differ
+    from what the script produces now. Such art (for example the approved Studio export promoted into the official specs)
+    must be preserved, so main() writes nothing while this list is non-empty."""
+    found = []
+    for game, data in built.items():
+        asset = repo / "assets" / "sprites" / f"{game}-atlas.png"
+        if asset.exists() and asset.read_bytes() != data:
+            found.append(f"{asset.relative_to(repo).as_posix()} is not this script's placeholder art")
+        spec_path = repo / "apps" / game / "monstera.spec.json"
+        atlas = json.loads(spec_path.read_text(encoding="utf-8"))["game"].get("atlas")
+        if atlas is not None and base64.b64decode(atlas["png"]) != data:
+            found.append(f"{spec_path.relative_to(repo).as_posix()} game.atlas is not this script's placeholder art")
+    return found
+
+
+def main(repo: Path = REPO) -> None:
+    built = {game: sheet(palette, frames, columns, rows) for game, (palette, frames, columns, rows, _) in GAMES.items()}
+    refused = foreign_art(repo, built)
+    if refused:
+        raise SystemExit("make_atlases: refusing to overwrite artwork it did not create; nothing was written.\n  "
+                         + "\n  ".join(refused) + "\nThe approved artwork must be preserved (assets/sprites/PROVENANCE.md). "
+                         "Replace it deliberately through Studio and the promotion review, not with this script.")
     for game, (palette, frames, columns, rows, sprites) in GAMES.items():
-        data = sheet(palette, frames, columns, rows)
-        (Path(__file__).parent / f"{game}-atlas.png").write_bytes(data)
-        spec_path = REPO / "apps" / game / "monstera.spec.json"
+        data = built[game]
+        (repo / "assets" / "sprites" / f"{game}-atlas.png").write_bytes(data)
+        spec_path = repo / "apps" / game / "monstera.spec.json"
         spec = json.loads(spec_path.read_text(encoding="utf-8"))
         spec["game"]["atlas"] = {"png": base64.b64encode(data).decode("ascii"), "frameWidth": FRAME,
                                  "frameHeight": FRAME, "columns": columns, "rows": rows}

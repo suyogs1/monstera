@@ -11706,7 +11706,7 @@
   "seed": 1000,
   "spec": {
     "path": "apps/pumpkin-blaster/monstera.spec.json",
-    "sha256": "02f626f0f398bf98b5e0ed7106c7a3402fb55cbe6c680a9d401d5812ae76c2e5"
+    "sha256": "54148c564650de89cfaa255a7a80a34136d753b72dcb1740cc94e5ceb6f69530"
   },
   "ticks": 6000
 }
