@@ -1,5 +1,6 @@
 # Build and package downloadable demo artifacts (Android debug APKs and iOS Simulator .app.zip bundles)
-# for the two official Skeleton Crew games from the same source commit. Manual dispatch only.
+# for the two official Skeleton Crew games from the same source commit.
+# Triggers: manual workflow_dispatch and pushes to feat/kiroween-downloadable-builds.
 name: demo-builds
 
 on:

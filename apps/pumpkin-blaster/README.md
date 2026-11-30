@@ -6,12 +6,12 @@ Landscape 2D arcade shooter. Drag to move the ship and tap to fire. Pumpkins (+1
 
 ## Downloads / Try the game
 
-Prebuilt demo artifacts are published on the [`v0.1.0-kiroween-demo`](https://github.com/suyogs1/monstera/releases/tag/v0.1.0-kiroween-demo) GitHub Release:
+Demo artifacts are staged for the forthcoming [`v0.1.0-kiroween-demo`](https://github.com/suyogs1/monstera/releases/tag/v0.1.0-kiroween-demo) GitHub Release (links resolve once the release is published):
 
 | Platform | Artifact | Build type & compatibility |
 |---|---|---|
 | Android | [`pumpkin-blaster-android.apk`](https://github.com/suyogs1/monstera/releases/download/v0.1.0-kiroween-demo/pumpkin-blaster-android.apk) | **Debug/testing APK** (debug-signed `assembleDebug`, no release signing config; Android 8.0+ / API 26+, `targetSdk 36`) |
-| iOS (macOS Simulator) | [`pumpkin-blaster-ios-simulator.zip`](https://github.com/suyogs1/monstera/releases/download/v0.1.0-kiroween-demo/pumpkin-blaster-ios-simulator.zip) | **iOS Simulator `.app` bundle** (x86_64/arm64 simulator slice; requires macOS + Xcode + iOS Simulator) |
+| iOS (macOS Simulator) | [`pumpkin-blaster-ios-simulator.zip`](https://github.com/suyogs1/monstera/releases/download/v0.1.0-kiroween-demo/pumpkin-blaster-ios-simulator.zip) | **iOS Simulator `.app` bundle** (`arm64` simulator slice; requires Apple Silicon macOS + Xcode + iOS Simulator) |
 | Checksums & Manifest | [`SHA256SUMS.txt`](https://github.com/suyogs1/monstera/releases/download/v0.1.0-kiroween-demo/SHA256SUMS.txt) · [`build-manifest.json`](https://github.com/suyogs1/monstera/releases/download/v0.1.0-kiroween-demo/build-manifest.json) | SHA-256 checksums, source commit, build targets, and generation date |
 
 **iOS Simulator launch instructions (macOS):**

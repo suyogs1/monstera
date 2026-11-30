@@ -19,7 +19,7 @@ iOS. No React Native, Expo, Flutter or other cross-platform rendering framework.
 
 ## Downloadable builds
 
-Demo builds from the [`v0.1.0-kiroween-demo`](https://github.com/suyogs1/monstera/releases/tag/v0.1.0-kiroween-demo) release ([`SHA256SUMS.txt`](https://github.com/suyogs1/monstera/releases/download/v0.1.0-kiroween-demo/SHA256SUMS.txt) · [`build-manifest.json`](https://github.com/suyogs1/monstera/releases/download/v0.1.0-kiroween-demo/build-manifest.json)):
+Demo builds are staged for the forthcoming [`v0.1.0-kiroween-demo`](https://github.com/suyogs1/monstera/releases/tag/v0.1.0-kiroween-demo) release (links resolve once the release is published; [`SHA256SUMS.txt`](https://github.com/suyogs1/monstera/releases/download/v0.1.0-kiroween-demo/SHA256SUMS.txt) · [`build-manifest.json`](https://github.com/suyogs1/monstera/releases/download/v0.1.0-kiroween-demo/build-manifest.json)):
 
 | Game | Android (debug/testing APK) | iOS (macOS Simulator `.app.zip`) | Guide |
 |---|---|---|---|
