@@ -4,6 +4,27 @@ Portrait 2D endless runner. The runner moves up the road on its own (the world s
 or right to change lane, one lane per swipe. Every road stripe you pass scores 1 (distance), and candy scores 10.
 Tombstones and ghosts cost a life. Three lives, and the run ends at zero. Tap after game over to restart.
 
+## Downloads / Try the game
+
+Demo artifacts are staged for the forthcoming [`v0.1.0-kiroween-demo`](https://github.com/suyogs1/monstera/releases/tag/v0.1.0-kiroween-demo) GitHub Release (links resolve once the release is published):
+
+| Platform | Artifact | Build type & compatibility |
+|---|---|---|
+| Android | [`trick-or-treat-rush-android.apk`](https://github.com/suyogs1/monstera/releases/download/v0.1.0-kiroween-demo/trick-or-treat-rush-android.apk) | **Debug/testing APK** (debug-signed `assembleDebug`, no release signing config; Android 8.0+ / API 26+, `targetSdk 36`) |
+| iOS (macOS Simulator) | [`trick-or-treat-rush-ios-simulator.zip`](https://github.com/suyogs1/monstera/releases/download/v0.1.0-kiroween-demo/trick-or-treat-rush-ios-simulator.zip) | **iOS Simulator `.app` bundle** (`arm64` simulator slice; requires Apple Silicon macOS + Xcode + iOS Simulator) |
+| Checksums & Manifest | [`SHA256SUMS.txt`](https://github.com/suyogs1/monstera/releases/download/v0.1.0-kiroween-demo/SHA256SUMS.txt) · [`build-manifest.json`](https://github.com/suyogs1/monstera/releases/download/v0.1.0-kiroween-demo/build-manifest.json) | SHA-256 checksums, source commit, build targets, and generation date |
+
+**iOS Simulator launch instructions (macOS):**
+
+```bash
+unzip trick-or-treat-rush-ios-simulator.zip
+xcrun simctl boot "iPhone 16"   # or any available iPhone simulator
+xcrun simctl install booted TrickOrTreatRush.app
+xcrun simctl launch booted app.monstera.trickortreatrush
+```
+
+> **Note:** An iPhone-installable `.ipa` is **not** currently provided because Apple signing credentials and provisioning profiles are unavailable in this repository. The simulator `.app.zip` runs only in the macOS iOS Simulator and cannot be installed on a physical iPhone.
+
 Difficulty rises on a fixed schedule:
 
 - From 2 s: one tombstone every 1.5 s, rotating lanes.

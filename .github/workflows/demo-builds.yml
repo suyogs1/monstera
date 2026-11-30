@@ -1,0 +1,89 @@
+# Build and package downloadable demo artifacts (Android debug APKs and iOS Simulator .app.zip bundles)
+# for the two official Skeleton Crew games from the same source commit.
+# Triggers: manual workflow_dispatch and pushes to feat/kiroween-downloadable-builds.
+name: demo-builds
+
+on:
+  push:
+    branches: [feat/kiroween-downloadable-builds]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  XTOOL_VERSION: "1.24.0"
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  android-demo-builds:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+      - name: Use preinstalled JDK 21
+        run: java -version
+      - name: Verify committed trees and build Android debug APKs
+        run: |
+          mkdir -p dist-demo
+          for id in pumpkin-blaster trick-or-treat-rush; do
+            bash tools/monstera/bin/monstera validate "apps/$id/monstera.spec.json"
+            bash tools/monstera/bin/monstera verify "apps/$id"
+            RUN_ID="demo-${GITHUB_RUN_ID}-$id" DL_APP_DIR="apps/$id/android" bash device-lab/android/adapter.sh build
+            cp "apps/$id/android/app/build/outputs/apk/debug/app-debug.apk" "dist-demo/$id-android.apk"
+          done
+          ls -lh dist-demo/
+      - name: Upload Android demo APKs
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: demo-android-${{ github.run_id }}
+          path: dist-demo/*.apk
+
+  ios-simulator-demo-builds:
+    runs-on: macos-26
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+      - name: Install xtool ${{ env.XTOOL_VERSION }}
+        timeout-minutes: 5
+        run: |
+          curl -fsSL "https://github.com/xtool-org/xtool/releases/download/${XTOOL_VERSION}/xtool.app.zip" -o "$RUNNER_TEMP/xtool.zip"
+          ditto -x -k "$RUNNER_TEMP/xtool.zip" "$RUNNER_TEMP"
+          echo "XTOOL=$RUNNER_TEMP/xtool.app/Contents/Resources/bin/xtool" >> "$GITHUB_ENV"
+      - name: Boot iPhone simulator
+        run: |
+          UDID="$(xcrun simctl list devices available | grep -m1 -E '^[[:space:]]+iPhone' | grep -oE '[0-9A-F-]{36}')"
+          test -n "$UDID"
+          xcrun simctl boot "$UDID"
+          xcrun simctl bootstatus "$UDID" -b
+          echo "SIM_DEVICE=$UDID" >> "$GITHUB_ENV"
+      - name: Build, verify launch, and package iOS Simulator .app bundles
+        run: |
+          mkdir -p dist-demo
+          while read -r -u 3 id product bundle; do
+            bash tools/monstera/bin/monstera validate "apps/$id/monstera.spec.json"
+            bash tools/monstera/bin/monstera verify "apps/$id"
+            export RUN_ID="demo-${GITHUB_RUN_ID}-$id" DL_APP_DIR="apps/$id/ios" DL_APP_PRODUCT="$product" DL_APP_BUNDLE_ID="$bundle"
+            bash device-lab/ios/adapter.sh build
+            bash device-lab/ios/adapter.sh install
+            bash device-lab/ios/adapter.sh launch
+            sleep 5
+            bash device-lab/ios/adapter.sh logs
+            bash device-lab/ios/adapter.sh stop
+            log="device-lab/reports/runs/$RUN_ID/ios-simulator/logs.txt"
+            grep -E "bundledMatches=true decodedMatches=true" "$log"
+            grep -E "runtime ticks=[0-9]+ hash=[0-9a-f]{16} seed=" "$log"
+            ditto -c -k --sequesterRsrc --keepParent "apps/$id/ios/xtool/$product.app" "dist-demo/$id-ios-simulator.zip"
+          done 3<<'EOF'
+          pumpkin-blaster PumpkinBlaster app.monstera.pumpkinblaster
+          trick-or-treat-rush TrickOrTreatRush app.monstera.trickortreatrush
+          EOF
+          ls -lh dist-demo/
+      - name: Upload iOS Simulator .app.zip bundles
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: demo-ios-simulator-${{ github.run_id }}
+          path: dist-demo/*-ios-simulator.zip
