@@ -3,6 +3,8 @@
 name: demo-builds
 
 on:
+  push:
+    branches: [feat/kiroween-downloadable-builds]
   workflow_dispatch:
 
 permissions:
