@@ -3,13 +3,12 @@
 An AI-native, specification-driven foundry for native 2D mobile games. Kiro is the development
 environment and coding agent.
 
-Two game prototypes are generated from canonical specifications (`apps/`). They are implemented, working native
-prototypes, not finished commercial games:
+Two official Skeleton Crew game prototypes are generated from canonical v5 specifications (`apps/`). They are implemented, working native prototypes, not finished commercial games:
 
-1. Pumpkin Blaster (`apps/pumpkin-blaster/`): landscape arcade shooter.
-2. Trick or Treat Rush (`apps/trick-or-treat-rush/`): portrait endless runner.
+1. [Pumpkin Blaster](apps/pumpkin-blaster/README.md) (`apps/pumpkin-blaster/`): landscape arcade shooter.
+2. [Trick or Treat Rush](apps/trick-or-treat-rush/README.md) (`apps/trick-or-treat-rush/`): portrait endless runner.
 
-A third game, Lantern Run (`generated/lantern-run/`), was authored by Kiro through the MONSTERA tools without changing the engine.
+An additional Kiro-authored extensibility example, Lantern Run (`spec/samples/lantern-run/`, `generated/lantern-run/`), was built through the MONSTERA tools without changing the engine (it is an extensibility demonstration, not a third official Skeleton Crew application).
 
 **MONSTERA Studio Foundry** is a static web app that runs the unmodified Python engine in the browser (Pyodide) to edit, validate,
 preview and export a game specification and its generated native source: https://monstera-phi.vercel.app/ (source in `studio/`).
@@ -18,7 +17,7 @@ See [MONSTERA Studio Foundry](#monstera-studio-foundry) below for what works tod
 All games are genuine native apps: Kotlin + Jetpack Compose on Android, Swift + SwiftUI + SpriteKit on
 iOS. No React Native, Expo, Flutter or other cross-platform rendering framework.
 
-## Status: G6 clean-room verification is the remaining milestone
+## Status: G6 clean-room regeneration complete; freeze sign-off and demo recording remain
 
 | Path | Verification |
 |---|---|
@@ -27,33 +26,21 @@ iOS. No React Native, Expo, Flutter or other cross-platform rendering framework.
 | Phase 0 app: iOS built on Linux with xtool (unsigned) | COMPILED |
 | G1 generated Android project (`generated/monstera-sample/android`) | SIMULATOR-TESTED (local emulator); COMPILED in Linux CI |
 | G1 generated iOS project (`generated/monstera-sample/ios`) | SIMULATOR-TESTED (hosted macOS CI) |
-| Pumpkin Blaster and Trick or Treat Rush, Android | COMPILED (local and CI); SIMULATOR-TESTED on an Android emulator, launch only |
-| Pumpkin Blaster and Trick or Treat Rush, iOS | COMPILED with xtool; SIMULATOR-TESTED in hosted macOS CI, launch only |
-| Simulation conformance of both games (oracle, Kotlin, Swift) | PASS on the current spec hashes (Kotlin as JVM unit tests, Swift as `swift test` on Linux) |
-| Studio (`studio/`) | Deployed at https://monstera-phi.vercel.app/ (the M3-B deployment, 17/17 smoke checks recorded then). Foundry modules on `main` are listed in [the capability matrix](docs/STUDIO-CAPABILITIES.md); the Content-Security-Policy is not deployed |
+| Pumpkin Blaster and Trick or Treat Rush, Android (spec v5, 4x4 512x512 atlases) | COMPILED (local and CI); SIMULATOR-TESTED on Android emulator (`Pixel_9_Pro_XL`, launch, 60 ticks, sprite animation) |
+| Pumpkin Blaster and Trick or Treat Rush, iOS (spec v5, 4x4 512x512 atlases) | COMPILED with xtool; SIMULATOR-TESTED in hosted macOS CI (workflow #93, launch, 60 ticks, sprite animation) |
+| Simulation conformance of both games (oracle, Kotlin, Swift) | PASS on the current v5 spec hashes (Kotlin JVM unit tests, Swift `swift test` on Linux) |
+| Studio (`studio/`) | Deployed at https://monstera-phi.vercel.app/ (M3-B deployment; Foundry modules and capability matrix in [docs/STUDIO-CAPABILITIES.md](docs/STUDIO-CAPABILITIES.md)); live CSP header enforcement is not deployed |
 | Any physical Android or iOS device | **Not tested** |
 
-Completed: G0 toolchain, G1 specification engine, G2 deterministic runtime and conformance, G3 two games, G4 Studio (M0 to M3),
-and the Studio Foundry tasks merged to `main` (see below; Foundry acceptance is not complete).
-Remaining: **G6**, clean-room regeneration of both games from their committed specs into empty directories, with build
-verification and a recorded demonstration (`.kiro/specs/g4-studio/tasks.md`, item 5). The framework and specification
-freeze is its first step. G6 is **not accepted**: its pull request (#15, branch `g6/clean-room-regeneration`) is open and
-unmerged, and its owner acceptance is pending.
+Completed: G0 toolchain, G1 specification engine, G2 deterministic runtime and conformance, G3 two games, G4 Studio (M0 to M3), Studio Foundry modules on `main`, and Gate E1 native sprite promotion (512x512 4x4 atlases).
+G6 clean-room regeneration and native build verification were completed in **PR #15** (merged November 23, 2026; evidence in `docs/evidence/g6-cleanroom/`). Remaining for full G6 acceptance: owner freeze sign-off and the recorded demonstration video (`.kiro/specs/g4-studio/tasks.md`, item 5), plus live Vercel security header configuration by the repository owner.
 
-Also pending: the live Vercel report-only deployment of the security headers and the owner's review of its violations (Foundry
-Task 1.6; the Root Directory is confirmed as the repository root, and enforcement on production is not approved), the G6
-evidence comparison of the regression proof (Task 9.2, whose 18 evidence files are not on `main`), the ChatGPT LLM adversarial
-implementation review against the specification and the Git diff (Task 9.4, with an optional Claude LLM architectural critique;
-these are LLM reviews, not independent human reviews, and final acceptance belongs to the repository owner), and the demo
-script and recording (Task 9.6).
+Not shown: gameplay or touch input on an emulator or simulator for the current spec v5 (the E1 native launch evidence covers install, launch, sprite atlas loading/animation, and the first 60 runtime ticks), performance, haptics, and any physical device.
 
-Not shown: gameplay or touch input on an emulator or simulator for the current spec version (the native launch evidence
-covers install, launch and the first 60 runtime ticks), performance, haptics, and any physical device.
-
-Evidence: [native build and launch](docs/evidence/m3-native-apps/SUMMARY.md),
-[conformance](docs/evidence/m3-native-conformance/SUMMARY.md), [Studio M3-B](docs/evidence/studio-m3b/README.md).
+Evidence: [E1 native build, launch and sprites (spec v5)](docs/evidence/e1-native-apps/SUMMARY.md), [historical v4 native build and launch](docs/evidence/m3-native-apps/SUMMARY.md),
+[conformance](docs/evidence/m3-native-conformance/SUMMARY.md), [Studio M3-B](docs/evidence/studio-m3b/README.md), [G6 clean-room](docs/evidence/g6-cleanroom/README.md).
 Reports: [G0](docs/G0-TOOLCHAIN-REPORT.md), [G1](docs/G1-SPECIFICATION-REPORT.md), [G2](docs/G2-RUNTIME-REPORT.md),
-[G3](docs/G3-GAMES-REPORT.md). Criteria: [docs/PHASE-0.md](docs/PHASE-0.md).
+[G3](docs/G3-GAMES-REPORT.md), [Kiro usage](docs/KIRO-USAGE.md). Criteria: [docs/PHASE-0.md](docs/PHASE-0.md).
 
 ## MONSTERA Studio Foundry
 
@@ -80,7 +67,7 @@ and emulator or simulator runs come from CI and Device Lab, and Studio only disp
 
 ### How the pieces relate
 
-The canonical `monstera.spec.json` (schema v4) is the only contract with the engine and the generated apps. Studio keeps what
+The canonical `monstera.spec.json` (schema v5) is the only contract with the engine and the generated apps. Studio keeps what
 v5 cannot express (levels, Studio assets, animations, gameplay inputs, integration choices, project identity) in versioned
 **sidecar manifests** that Studio validates itself. The engine generates native source from the spec alone. Level and gameplay
 data reach the native apps only when you apply them to the spec. The export ZIP carries the generated source and a **Studio
@@ -98,10 +85,7 @@ These are working prototypes. Statuses and limits per capability are in [the cap
 
 ### Studio-only, scaffold or mock
 
-- **Native sprites (spec v5, Gate E1):** both official games draw original pixel-art sprites, and two kinds per game animate
-  from the simulation tick. Each spec embeds one PNG atlas, and at most two kinds animate. The atlas is written by
-  `assets/sprites/make_atlases.py`, not by Studio. Evidence: [E1 native evidence](docs/evidence/e1-native-apps/SUMMARY.md) (Android emulator, iOS simulator, launch and
-  attract mode only); the M3 evidence stays as the historical v4 record.
+- **Native sprites (spec v5, Gate E1):** both official games draw original 4x4 128x128 sprite atlases (512x512 PNGs), and two kinds per game animate from the simulation tick. Each spec embeds one PNG atlas, and animated kinds declare `sprite.frames` and `ticksPerFrame`. Evidence: [E1 native evidence](docs/evidence/e1-native-apps/SUMMARY.md) (Android emulator, iOS simulator, launch, sprite animation, and attract mode only); the M3 evidence stays as the historical v4 record.
 - **Studio-only:** the Studio asset library, sprite sheets and animations. Studio's Asset and Sprite editors are not yet wired to the
   spec's atlas fields, which are read-only in Studio. Projects, imports, bundles and drafts written for spec v4 are upgraded to v5 when opened
   (neutral sprite fields, no sprites assigned).
@@ -170,3 +154,10 @@ tools/scripts/android-emulator-smoke.sh
 ```
 
 iOS: see [reference/g0/ios/README.md](reference/g0/ios/README.md).
+
+## License and provenance
+
+- **License:** [MIT](LICENSE).
+- **Kiro development:** `.kiro/` is tracked at the repository root; see [docs/KIRO-USAGE.md](docs/KIRO-USAGE.md) for the verified Kiro usage ledger.
+- **Third-party tools and dependencies:** Android builds use Gradle 9.9.1, Android Gradle Plugin, Kotlin, and Jetpack Compose; iOS builds use SwiftPM, SwiftUI, SpriteKit, Xcode (hosted macOS runners), and xtool; Studio uses Vite, React, TypeScript, and Pyodide 0.29.5; the MCP server uses `mcp==2.3.0`; the core `tools/monstera/` engine is Python 3.10+ stdlib-only.
+- **Asset provenance:** Sprite atlases and asset provenance are documented in [assets/PROVENANCE.md](assets/PROVENANCE.md) and [assets/sprites/PROVENANCE.md](assets/sprites/PROVENANCE.md).

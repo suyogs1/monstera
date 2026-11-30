@@ -1,5 +1,5 @@
 # G4 tasks
-Status: **APPROVED 2026-11-12. M0 done and approved. Visual batch and schema freeze implemented. M1 implemented 2026-11-13 and merged; M2 complete and merged (`6972795`); M3 complete (native evidence refresh, evidence panel, Studio architecture rewrite, Vercel deployment, Playwright smoke, secret scan, adversarial review; PR #13 merged as `8df91dd`). G6 (item 5) is open and is the remaining milestone.**
+Status: **APPROVED 2026-11-12. M0–M3 complete (`8df91dd`). G6-B clean-room regeneration and native build verification merged in PR #15 (2026-11-23). Item 5 remains open pending owner freeze sign-off (5a) and recorded demonstration (5d).**
 Order: M0 spike, bounded G3 visual batch with schema freeze, M1 editor, M2 preview and export, M3 deployment and evidence. Then G6 clean-room regeneration.
 
 - [x] 0. M0 spike: unmodified engine in a Pyodide Web Worker, validate and plan parity with the CLI, golden scenarios for both games, edited-spec run, size and responsiveness (`studio/spike`, `docs/evidence/studio-spike/`) [R1, R6, R5.1]

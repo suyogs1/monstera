@@ -93,7 +93,7 @@ describe("repeated operations", () => {
 });
 describe("evaluation basics", () => {
   it("a CRLF checkout of a spec has the same identity", () => {
-    expect(specSha256(Buffer.from(specBytes.toString("utf8").replace(/\n/g, "\r\n")))).toBe(SHA);
+    expect(specSha256(Buffer.from(specBytes.toString("utf8").replace(/\r?\n/g, "\r\n")))).toBe(SHA);
   });
 });
 

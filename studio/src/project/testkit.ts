@@ -12,7 +12,7 @@ import { sha256Hex, type ProjectSnapshot } from "./record";
 export const identityCanonicalize = async (docText: string): Promise<CanonicalSpec> => ({ canonicalText: docText, sha256: await sha256Hex(docText), runtime: null });
 
 const repo = join(__dirname, "..", "..", "..");
-export const pumpkinText = readFileSync(join(repo, "apps/pumpkin-blaster/monstera.spec.json"), "utf8");
+export const pumpkinText = readFileSync(join(repo, "apps/pumpkin-blaster/monstera.spec.json"), "utf8").replace(/\r\n/g, "\n");
 const fixtureText = (n: string): string => readFileSync(join(__dirname, "manifests", "fixtures", `${n}.valid.json`), "utf8");
 
 export function manifestsFor(projectId: string): ManifestMap {
