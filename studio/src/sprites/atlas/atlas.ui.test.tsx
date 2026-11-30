@@ -27,7 +27,7 @@ describe("AtlasAuthoring", () => {
       expect(html).toContain(`data-testid="atlas-tpf-${id}"`);
     }
     for (const t of ["atlas-build", "atlas-apply", "atlas-remove"]) expect(html).toContain(`data-testid="${t}"`);
-    expect(html).toContain("Applied atlas: 8 x 1 frames of 16x16");
+    expect(html).toContain("Applied atlas: 4 x 4 frames of 128x128");
     expect(html).toContain('data-testid="sprite-preview-bat"');
   });
 });

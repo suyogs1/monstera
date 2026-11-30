@@ -29,25 +29,27 @@ applications are:
 
 ## Compliance checklist
 
+> Updated 2026-11-30 against `main` (`a78f251`). Original baseline was written 2026-11-11 before G2–G6/Foundry/E1.
+
 | # | Requirement (rules) | Status | Evidence / gap | Closed in |
 |---|---|---|---|---|
-| 1 | Two separate repo folders for the two applications | ❌ | Planned `apps/pumpkin-blaster/`, `apps/trick-or-treat-rush/`; `apps/` currently holds the G0 reference apps (migration plan: `docs/REPO-MIGRATION-PLAN.md`) | G1.5 (move), G3 (apps) |
-| 2 | Public GitHub repository | ✅ | `github.com/suyogs1/monstera`, visibility PUBLIC (GitHub API, 2026-11-11) | - |
-| 3 | Open source licence, detectable and visible in the About section | ⚠️ | GitHub detects **MIT** from `LICENSE` (API `/license`). The About **description and website are empty**: add a description and, later, the Studio URL | G1.5 (description), G6 (URL) |
-| 4 | `/.kiro` at the repository root, not git-ignored | ✅ | `.kiro/` tracked on `main` (steering, specs, agents, hooks); `.gitignore` documents it must not be ignored | Kept current every phase |
-| 5 | Working URL to the functional application(s) | ❌ | MONSTERA Studio not built or deployed (plan: `architecture/MONSTERA-STUDIO.md`, Vercel + Railway) | G4-shell (first URL), G6 (validated) |
-| 6 | Project installs and runs consistently on its intended platform, as shown in the video | ⚠️ | Only the G1 sample app is SIMULATOR-TESTED (Android emulator, iOS Simulator). Neither game exists | G3, G5 |
-| 7 | Two **distinct** working native apps from the same foundation | ❌ | Not started. Distinctness criteria below | G3 |
-| 8 | Demo video **< 3 minutes**, public on **YouTube**, link in the submission | ❌ | Not recorded | G6 |
-| 9 | Video shows the project **functioning on the device it was built for** | ❌ | Emulator and simulator footage is possible today. **Physical-device footage needs an Android phone (and, for iPhone, an Apple ID + iPhone) from the owner** | G5/G6 |
-| 10 | No third-party trademarks or copyrighted music in the video without permission | ⚠️ plan | Royalty-free or original audio only; no Apple/Google/Halloween-brand logos | G6 |
-| 11 | Text description of features and functionality | ❌ | Drafted from `docs/KIRO-USAGE.md` + reports | G6 |
-| 12 | Built with Kiro; "insufficient use of Kiro" disqualifies | ⚠️ | Steering, Kiro Specs, agents and hooks are used and committed. Workflows, prompts, MCP and a power are proposed. `docs/KIRO-USAGE.md` (feature → artifact → recorded use) doesn't exist yet | G1.5 onward |
+| 1 | Two separate repo folders for the two applications | ✅ | `apps/pumpkin-blaster/` and `apps/trick-or-treat-rush/` | G3 |
+| 2 | Public GitHub repository | ✅ | `github.com/suyogs1/monstera`, visibility `PUBLIC` | - |
+| 3 | Open source licence, detectable and visible in the About section | ✅ | GitHub detects **MIT** from `LICENSE`; About description, topics, and `https://monstera-phi.vercel.app` homepage are set | G1.5 / G6 |
+| 4 | `/.kiro` at the repository root, not git-ignored | ✅ | `.kiro/` tracked on `main` (steering, specs, agents, hooks, prompts, workflows, MCP config); `kiro-config` gate verifies none are ignored | Kept current every phase |
+| 5 | Working URL to the functional application(s) | ✅ | MONSTERA Studio Foundry deployed at `https://monstera-phi.vercel.app/` (static Vite + React + Pyodide; live CSP header enforcement pending owner config) | M3-B / Foundry |
+| 6 | Project installs and runs consistently on its intended platform, as shown in the video | ⚠️ | Both v5 official apps are **SIMULATOR-TESTED** on Android emulator (`Pixel_9_Pro_XL`) and iOS Simulator (workflow #93, `46235320414`) for launch, sprite animation, and 60 runtime ticks (`docs/evidence/e1-native-apps/SUMMARY.md`); demo video not yet recorded | G3 / E1 (sim), G6 (video) |
+| 7 | Two **distinct** working native apps from the same foundation | ✅ | Pumpkin Blaster (landscape shooter) and Trick or Treat Rush (portrait endless runner), generated from canonical v5 specs without game-specific generator code (`docs/G3-GAMES-REPORT.md`, `docs/evidence/g6-cleanroom/`) | G3 / G6-B |
+| 8 | Demo video **< 3 minutes**, public on **YouTube**, link in the submission | ❌ | Not yet recorded | G6 |
+| 9 | Video shows the project **functioning on the device it was built for** | ⚠️ | Emulator and simulator evidence exists today; physical-device footage requires owner hardware (no physical Android/iOS device tested) | G6 |
+| 10 | No third-party trademarks or copyrighted music in the video without permission | ⚠️ plan | Original/AI-generated sprite atlases (`assets/sprites/PROVENANCE.md`); no Apple/Google/Halloween-brand logos | G6 |
+| 11 | Text description of features and functionality | ⚠️ | `README.md`, app READMEs, and `docs/KIRO-USAGE.md` updated; Devpost form submission pending owner | G6 |
+| 12 | Built with Kiro; "insufficient use of Kiro" disqualifies | ✅ | 11 steering files, 4 Kiro Specs, 8 agents, 5 hooks, 6 prompts, 5 workflows (`monstera-adversarial-review` executed), 6 MCP tools (`docs/KIRO-USAGE.md`); Kiro Powers and PBT not used | G1.5–E1 |
 | 13 | Project newly created during the Submission Period | ✅ | Repository created 2026-11-11T04:52:58Z; first commit `176362c` 2026-11-11 (after Oct 30) | - |
-| 14 | Disclose pre-existing code or work incorporated | ❌ | Needs a README "Provenance and third-party tools" section (list below) | G1.5 |
-| 15 | Repository contains all source, assets and instructions needed to run | ⚠️ | Engine, sample and G0 apps have instructions; the games' assets and instructions don't exist yet | G3, G6 |
-| 16 | Category (and bonus category) identified in the submission | ❌ | Skeleton Crew; bonus categories to be decided by the owner | G6 |
-| 17 | Third-party SDKs/APIs used under their terms | ⚠️ | Android SDK, Xcode (hosted macOS runners only), xtool, GitHub Actions, Vercel, Railway. The Apple SDK CI transfer is disabled pending licensing review (G0) | Ongoing |
+| 14 | Disclose pre-existing code or work incorporated | ✅ | `README.md` ("License and provenance"), `assets/PROVENANCE.md`, and `assets/sprites/PROVENANCE.md` disclose third-party tools, dependencies, and sprite artwork provenance | G1.5 / E1 |
+| 15 | Repository contains all source, assets and instructions needed to run | ✅ | `README.md`, `apps/*/README.md`, `studio/`, `tools/monstera/`, `reference/g0/` | G3 / G6 |
+| 16 | Category (and bonus category) identified in the submission | ⚠️ | **Skeleton Crew** category; Devpost submission pending owner | G6 |
+| 17 | Third-party SDKs/APIs used under their terms | ✅ | Android SDK, Xcode (hosted macOS runners only), xtool, GitHub Actions, Vercel, Pyodide; no Apple SDK transfer in CI | Ongoing |
 
 ## Distinctness and reuse (G3 acceptance, so "two skins" can't pass)
 

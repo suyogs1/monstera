@@ -120,7 +120,15 @@
       "encoding": "gzip"
     }
   ],
-  "inventoryStamp": "Inventory built from commit 072c54d on m3/studio-production-readiness (source: git). Files read: .kiro/agents .kiro/hooks .kiro/workflows .kiro/steering .kiro/prompts .kiro/settings/mcp.json tools/monstera-mcp/server.py",
+  "inventoryStamp": "Inventory built from commit a78f251 on chore/kiroween-submission-cleanup (source: git). Files read: .kiro/agents .kiro/hooks .kiro/workflows .kiro/steering .kiro/prompts .kiro/settings/mcp.json tools/monstera-mcp/server.py",
+  "cspMode": null,
+  "documentHeaders": {
+    "x-content-type-options": null,
+    "content-security-policy": null,
+    "content-security-policy-report-only": null
+  },
+  "cspViolations": [],
+  "cspReports": [],
   "problems": [],
   "fatal": null
 }

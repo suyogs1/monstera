@@ -9,16 +9,17 @@ Kiro IDE (this session). CI entries name their GitHub Actions run.
 
 ## Feature map
 
-| Kiro feature | Artifacts | Used for | Status |
+| Kiro feature | Artifacts | Used for | Verification & status |
 |---|---|---|---|
-| Steering | `.kiro/steering/01`–`07` | Project rules: mission, native architecture, quality, provenance, Device Lab, spec engine, Studio (`fileMatch`) | Used since G0 |
-| Kiro Specs | `.kiro/specs/g1-specification-engine/` (done), `g2-deterministic-runtime/` (proposed) | Phase requirements → design → tasks | G1 done |
-| Custom agents | `.kiro/agents/` (7): `monstera`, `spec-engine`, `android-native`, `ios-native`, `device-lab`, `report-auditor`, `studio` | Bounded ownership per area | Structure gated; picker **PENDING** (L1) |
-| Hooks | `.kiro/hooks/` (4) | Guard generated output, validate on save, architecture on save, gates on task completion | Guard verified live (G1); others **PENDING** (L2–L4) |
-| Prompts | `.kiro/prompts/` (5) | Repeatable reviews and implementation | Present; first use **PENDING** (L5) |
-| Workflows | `.kiro/workflows/` (5) | Multi-agent feature, generation, conformance, adversarial review, release | 1 run launched (W1) |
-| Custom MCP server | `tools/monstera-mcp/`, `.kiro/settings/mcp.json` | Structured engine access | Protocol-tested; Kiro connection **PENDING** (L6) |
-| Power | `powers/monstera/` | Distribution to other developers | Planned (G4) |
+| Steering | `.kiro/steering/01`–`11` (11 files) | Project rules: mission, native architecture, quality, provenance, Device Lab, spec engine, Studio, runtime determinism, value-for-credit, game authoring, Studio Foundry | **Implemented and used** across G0–G4/Foundry/E1 |
+| Kiro Specs | `.kiro/specs/` (4 specs): `g1-specification-engine`, `g2-deterministic-runtime`, `g4-studio`, `studio-foundry` | Phase requirements → design → tasks | **Implemented and used** |
+| Custom agents | `.kiro/agents/` (8): `android-native`, `device-lab`, `game-author`, `ios-native`, `monstera`, `report-auditor`, `spec-engine`, `studio` | Bounded ownership per area | **Validated definitions** (`kiro-config` gate); original 7 **owner-reported live** in picker (L1); `game-author` added later |
+| Hooks | `.kiro/hooks/` (5): `guard-generated-output`, `validate-specs-on-save`, `architecture-check-on-build-file-save`, `gates-on-task-complete`, `scenario-validate-on-save` | Guard generated output, validate specs/scenarios on save, architecture on save, gates on task completion | `guard-generated-output` **verified live** (H1); L2–L4 **owner-reported live**; `scenario-validate-on-save` **validated definition** |
+| Prompts | `.kiro/prompts/` (6): `architecture-review`, `conformance-review`, `create-game`, `debugging`, `native-implementation`, `security-dependency-review` | Repeatable reviews, debugging, and game creation | **Validated definitions**; original 5 **owner-reported live** under `/` (L5); `create-game` added later |
+| Workflows | `.kiro/workflows/` (5): `monstera-adversarial-review`, `monstera-conformance`, `monstera-feature`, `monstera-native-generation`, `monstera-release-verification` | Multi-agent review, conformance, feature, native generation, release verification | **Validated definitions** (L7); **`monstera-adversarial-review` executed end-to-end** (`wf_19bbf8ec6126f08a`, `docs/G15-REVIEW-TRIAGE.md`); the other 4 are not claimed executed end-to-end |
+| Custom MCP server | `tools/monstera-mcp/`, `.kiro/settings/mcp.json` (6 engine-backed tools): `validate_spec`, `generate_project`, `inspect_manifest`, `engine_info`, `get_device_report`, `run_conformance` | Structured engine access | **Implemented and protocol-tested**; original 4 tools **verified live** in Kiro IDE (L6); `engine_info` and `run_conformance` added and tested in `tools/monstera-mcp/tests/` |
+| Kiro Powers | — | Distribution to other developers | **Not used** (planned in early G1.5 notes, never built or used) |
+| Property-based testing (PBT) | — | Randomized property testing | **Not used** (verification uses deterministic golden scenarios, unit tests, and adversarial regression tests) |
 
 ## G1.5 evidence
 

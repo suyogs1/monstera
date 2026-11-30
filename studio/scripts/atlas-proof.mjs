@@ -174,7 +174,7 @@ if (failed.length > 0 || exported === null) { console.error(`${failed.length} ch
 const record = { specSha256: sha256(exported), specBytes: exported.length, sourceSheetSha256: sha256(readFileSync(SHEET)), fork: FORK, assign: ASSIGN, atlasSha256: sha256(Buffer.from(JSON.parse(exported).game.atlas.png, "base64")) };
 const specPath = join(OUT, "monstera.spec.json");
 if (checkOnly) {
-  const committed = existsSync(specPath) ? readFileSync(specPath) : null;
+  const committed = existsSync(specPath) ? Buffer.from(readFileSync(specPath, "utf8").replace(/\r\n/g, "\n"), "utf8") : null;
   if (committed === null || !committed.equals(exported)) { console.error(`the committed ${specPath} differs from what Studio exports (${record.specSha256})`); process.exit(1); }
   console.log(`OK  committed spec equals the Studio export, sha256 ${record.specSha256}`);
 } else {
