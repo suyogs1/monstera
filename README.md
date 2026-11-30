@@ -17,6 +17,17 @@ See [MONSTERA Studio Foundry](#monstera-studio-foundry) below for what works tod
 All games are genuine native apps: Kotlin + Jetpack Compose on Android, Swift + SwiftUI + SpriteKit on
 iOS. No React Native, Expo, Flutter or other cross-platform rendering framework.
 
+## Downloadable builds
+
+Demo builds from the [`v0.1.0-kiroween-demo`](https://github.com/suyogs1/monstera/releases/tag/v0.1.0-kiroween-demo) release ([`SHA256SUMS.txt`](https://github.com/suyogs1/monstera/releases/download/v0.1.0-kiroween-demo/SHA256SUMS.txt) · [`build-manifest.json`](https://github.com/suyogs1/monstera/releases/download/v0.1.0-kiroween-demo/build-manifest.json)):
+
+| Game | Android (debug/testing APK) | iOS (macOS Simulator `.app.zip`) | Guide |
+|---|---|---|---|
+| Pumpkin Blaster | [`pumpkin-blaster-android.apk`](https://github.com/suyogs1/monstera/releases/download/v0.1.0-kiroween-demo/pumpkin-blaster-android.apk) | [`pumpkin-blaster-ios-simulator.zip`](https://github.com/suyogs1/monstera/releases/download/v0.1.0-kiroween-demo/pumpkin-blaster-ios-simulator.zip) | [README](apps/pumpkin-blaster/README.md#downloads--try-the-game) |
+| Trick or Treat Rush | [`trick-or-treat-rush-android.apk`](https://github.com/suyogs1/monstera/releases/download/v0.1.0-kiroween-demo/trick-or-treat-rush-android.apk) | [`trick-or-treat-rush-ios-simulator.zip`](https://github.com/suyogs1/monstera/releases/download/v0.1.0-kiroween-demo/trick-or-treat-rush-ios-simulator.zip) | [README](apps/trick-or-treat-rush/README.md#downloads--try-the-game) |
+
+No iPhone-installable `.ipa` is currently provided (Apple signing credentials and provisioning profiles are unavailable).
+
 ## Status: G6 clean-room regeneration complete; freeze sign-off and demo recording remain
 
 | Path | Verification |
